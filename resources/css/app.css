@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans';
+
+@theme {
+    --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-ink: #16242b;
+    --color-soft: #55666e;
+    --color-line: #dbe2e5;
+    --color-page: #f3f6f7;
+    --color-brand: #0b6b6f;
+    --color-brand-dark: #08494c;
+    --color-good: #1d7a46;
+    --color-warn: #96590a;
+    --color-bad: #b3261e;
+}
+
+@layer base {
+    body { @apply bg-page font-sans text-ink antialiased; }
+    button:not(:disabled) { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+}
+
+@layer components {
+    .btn { @apply inline-flex items-center justify-center rounded-md border border-line bg-white px-3.5 py-2 text-sm font-medium whitespace-nowrap hover:border-soft disabled:opacity-50; }
+    .btn-main { @apply border-brand bg-brand text-white hover:border-brand-dark hover:bg-brand-dark; }
+    .btn-bad { @apply border-bad text-bad hover:border-bad hover:bg-bad hover:text-white; }
+    .panel { @apply rounded-lg border border-line bg-white; }
+    .field { @apply block w-full rounded-md border border-line bg-white px-3 py-2 text-sm; }
+    .link { @apply font-medium text-brand underline-offset-2 hover:underline; }
+}

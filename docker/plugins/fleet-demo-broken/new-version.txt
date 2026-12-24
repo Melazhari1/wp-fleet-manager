@@ -1,0 +1,9 @@
+<?php
+/*
+ * Plugin Name: Fleet Demo Broken
+ * Version: 2.0.0
+ * Works in WP-CLI and in the admin, but crashes the public pages: only a page check finds it.
+ */
+add_action('template_redirect', function () {
+    fleet_demo_function_that_does_not_exist();
+});

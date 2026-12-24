@@ -1,0 +1,37 @@
+# Three sample WordPress sites, reachable over SSH, to try the app without touching a real one.
+#   php artisan fleet:demo     creates the sites in the app and their SSH keys
+#   docker compose up -d --build
+# Ports are open on this computer only.
+name: wp-fleet-demo
+
+x-site: &site
+  build: ./docker
+  image: wp-fleet-demo-site
+  depends_on: [db]
+  restart: "no"
+
+services:
+  db:
+    image: mariadb:11.4
+    environment: { MARIADB_ROOT_PASSWORD: demo }
+    volumes: ["db:/var/lib/mysql"]
+
+  bakery:
+    <<: *site
+    environment: { SITE_KEY: bakery, SITE_TITLE: "Atlas Bakery", SITE_URL: "http://localhost:8101", DB_NAME: wp_bakery, DB_PASSWORD: demo }
+    ports: ["127.0.0.1:8101:80", "127.0.0.1:2201:22"]
+    volumes: ["bakery:/var/www/html", "./docker/keys:/keys:ro"]
+
+  dentist:
+    <<: *site
+    environment: { SITE_KEY: dentist, SITE_TITLE: "Dental Clinic", SITE_URL: "http://localhost:8102", DB_NAME: wp_dentist, DB_PASSWORD: demo }
+    ports: ["127.0.0.1:8102:80", "127.0.0.1:2202:22"]
+    volumes: ["dentist:/var/www/html", "./docker/keys:/keys:ro"]
+
+  surf:
+    <<: *site
+    environment: { SITE_KEY: surf, SITE_TITLE: "Surf School", SITE_URL: "http://localhost:8103", DB_NAME: wp_surf, DB_PASSWORD: demo }
+    ports: ["127.0.0.1:8103:80", "127.0.0.1:2203:22"]
+    volumes: ["surf:/var/www/html", "./docker/keys:/keys:ro"]
+
+volumes: { db: {}, bakery: {}, dentist: {}, surf: {} }
